@@ -8,13 +8,13 @@
 2. 使用博客专用的 Node.js 24 更新清单：
 
    ```powershell
-   fnm exec --using=24.18.0 -- npm.cmd run album:update
+   fnm exec --using=24.18.0 -- pnpm run album:update
    ```
 
 3. 检查并提交照片与清单：
 
    ```powershell
-   fnm exec --using=24.18.0 -- npm.cmd run album:check
+   fnm exec --using=24.18.0 -- pnpm run album:check
    git add 2019 2020 photos.json
    git commit
    git push
@@ -32,4 +32,4 @@
 
 This repository stores the blog album separately from the Hexo source. Images are served through jsDelivr, while `photos.json` provides deterministic grouping and dimensions.
 
-Add images to a four-digit year directory, run `npm run album:update` with Node.js 24.18.0, then commit the images and generated manifest together. CI verifies the manifest but never commits changes. Do not overwrite an existing image in place; use a new filename to avoid branch-cache ambiguity.
+Add images to a four-digit year directory, run `pnpm run album:update` with Node.js 24.18.0, then commit the images and generated manifest together. CI verifies the manifest but never commits changes. Do not overwrite an existing image in place; use a new filename to avoid branch-cache ambiguity.

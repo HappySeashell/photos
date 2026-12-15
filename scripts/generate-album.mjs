@@ -60,12 +60,12 @@ if (checkOnly) {
     current = await readFile(manifestPath, 'utf8');
   } catch (error) {
     if (error.code === 'ENOENT') {
-      throw new Error('photos.json is missing. Run `npm run album:update`.');
+      throw new Error('photos.json is missing. Run `pnpm run album:update`.');
     }
     throw error;
   }
   if (current.replace(/\r\n/g, '\n') !== generated) {
-    throw new Error('photos.json is out of date. Run `npm run album:update`.');
+    throw new Error('photos.json is out of date. Run `pnpm run album:update`.');
   }
   console.log(`Album manifest is current (${JSON.parse(generated).reduce((sum, group) => sum + group.children.length, 0)} photos).`);
 } else {
